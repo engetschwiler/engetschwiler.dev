@@ -1,4 +1,4 @@
-<x-page :title="$article->title.' - Yves Engetschwiler'" :french="$article->french">
+<x-page :title="$article->title.' - Yves Engetschwiler'" :french="$article->french" :card="$article->coverUrl()">
     <x-slot name="description">{{ $article->description }}</x-slot>
     <x-slot name="pan">page-article</x-slot>
 
@@ -18,7 +18,7 @@
                         '@type' => 'WebPage',
                         '@id' => $article->url(),
                     ],
-                    'image' => url('/images/og-image.png'),
+                    'image' => $article->coverUrl() ?? url('/images/og-image.png'),
                     'inLanguage' => 'en',
                     'wordCount' => $article->wordCount(),
                     'author' => ['@id' => url('/#person')],

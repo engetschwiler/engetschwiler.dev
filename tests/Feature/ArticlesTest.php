@@ -47,3 +47,21 @@ test('untranslated article has no french alternate', function () {
     $response->assertDontSee('hreflang="fr"', false);
     $response->assertDontSee('Version française');
 });
+
+test('article with a cover uses it as its social image', function () {
+    $cover = url('/img/articles/2026-12-02-laravel-went-polyglot-im-staying-put-for-now/cover.jpg');
+
+    $response = $this->get('/articles/2026/12/02/laravel-went-polyglot-im-staying-put-for-now');
+
+    $response->assertSee('<meta property="og:image" content="'.$cover.'"/>', false);
+    $response->assertSee('<meta name="twitter:image" content="'.$cover.'">', false);
+    $response->assertSee('"image":"'.$cover.'"', false);
+    $response->assertDontSee('og:image:width', false);
+});
+
+test('article without a cover uses the default social image', function () {
+    $response = $this->get('/articles/2025/07/01/managing-my-life-from-excel-hell-to-laravel-paradise-with-taab');
+
+    $response->assertSee('<meta property="og:image" content="'.url('/images/og-image.png').'"/>', false);
+    $response->assertSee('<meta property="og:image:width" content="1440">', false);
+});

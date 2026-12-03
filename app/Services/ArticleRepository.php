@@ -69,9 +69,9 @@ class ArticleRepository
 
         $slug = $matches[4];
         $mtime = filemtime($path) ?: 0;
-        $cacheKey = 'article.v2.'.$filename.'.'.$mtime;
+        $cacheKey = 'article.v3.'.$filename.'.'.$mtime;
 
-        [$title, $description, $html, $french] = Cache::rememberForever(
+        [$title, $description, $html, $french, $cover] = Cache::rememberForever(
             $cacheKey,
             fn () => $this->parse(file_get_contents($path) ?: '', $slug)
         );
@@ -83,10 +83,11 @@ class ArticleRepository
             description: $description,
             html: $html,
             french: $french,
+            cover: $cover,
         );
     }
 
-    /** @return array{0: string, 1: string, 2: string, 3: ?string} */
+    /** @return array{0: string, 1: string, 2: string, 3: ?string, 4: ?string} */
     private function parse(string $markdown, string $slug): array
     {
         $result = $this->converter()->convert($markdown);
@@ -97,7 +98,9 @@ class ArticleRepository
         $description = is_array($frontMatter) && isset($frontMatter['description']) ? (string) $frontMatter['description'] : $this->extractDescription($html);
         $french = is_array($frontMatter) && is_string($frontMatter['french'] ?? null) ? $frontMatter['french'] : null;
 
-        return [$title, $description, $html, $french];
+        $cover = is_array($frontMatter) && is_string($frontMatter['cover'] ?? null) ? $frontMatter['cover'] : null;
+
+        return [$title, $description, $html, $french, $cover];
     }
 
     private function converter(): MarkdownConverter

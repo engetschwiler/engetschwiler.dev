@@ -1,9 +1,10 @@
 ---
 title: "Just a Tuesday"
 description: "Behind you, the curve: you can see all of it, and it is smooth, almost logical. Ahead of you, it is vertical."
+cover: "/img/articles/2026-12-22-just-a-tuesday/cover.jpg"
 ---
 
-<video src="/img/articles/2026-12-23-just-a-tuesday/singularite.mp4" width="1920" height="1080" autoplay loop muted playsinline aria-label="A white dot tracing a curve on a dark grid, flat at first, then steeper and steeper until it is vertical">
+<video src="/img/articles/2026-12-22-just-a-tuesday/singularite.mp4" width="1920" height="1080" autoplay loop muted playsinline aria-label="A white dot tracing a curve on a dark grid, flat at first, then steeper and steeper until it is vertical">
 </video>
 
 Ten years. You learn a trade. What you know going in is still worth something coming out. You can tell a client "your platform will still be running in five years" and be right. The future is a place you reach on foot.

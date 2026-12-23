@@ -81,7 +81,7 @@ a:focus, a:focus-visible {
 }
 
 /* Article images — matches the "framed" look used on the talks page */
-.prose :where(img) {
+.prose :where(img, video) {
     border-radius: 0.75rem;          /* rounded-xl */
     background-color: rgb(229 231 235); /* bg-gray-200 */
     padding: 0.25rem;                /* p-1 */
@@ -90,7 +90,7 @@ a:focus, a:focus-visible {
     margin-inline: auto;
 }
 
-.dark .prose :where(img) {
+.dark .prose :where(img, video) {
     background-color: rgb(6 95 70); /* dark:bg-emerald-900 */
 }
 
